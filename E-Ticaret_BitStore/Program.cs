@@ -54,7 +54,15 @@ builder.Services.ConfigureJWT(builder.Configuration);
 builder.Services.ResgiterRepositories();
 builder.Services.ResgiterServices();
 builder.Services.ConfigureHealthChecks(builder.Configuration);
-
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowReactApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
@@ -115,6 +123,7 @@ app.UseIpRateLimiting();
 app.UseCors("CorsPlay");
 app.UseResponseCaching();
 app.UseHttpCacheHeaders();
+app.UseCors("AllowReactApp");
 
 app.UseAuthentication();
 app.UseAuthorization();
