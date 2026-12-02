@@ -22,5 +22,8 @@ namespace Entities.DataTransferObject
         [Required(ErrorMessage = "Stok bilgisi zorunludur.")]
         [Range(0, 10000, ErrorMessage = "Stok adedi eksi bir değer olamaz.")]
         public int StockQuantity { get; init; }
+
+        public int CategoryId { get; init; }
+        public string? ImageUrl { get; init; }
     }
 }
