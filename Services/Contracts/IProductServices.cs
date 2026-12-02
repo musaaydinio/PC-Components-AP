@@ -40,5 +40,7 @@ namespace Services.Contracts
 
         // Ürünleri, ilişkili olduğu diğer detaylarla birlikte getiriyoruz.
         Task<IEnumerable<Product>> GetAllProductWithDetails(bool trackChanges);
+
+        Task UpdateManyProductsAsync(IEnumerable<ProductDtoForUpdate> productDtos, bool trackChanges);
     }
 }

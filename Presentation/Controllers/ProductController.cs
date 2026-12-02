@@ -85,6 +85,15 @@ namespace Presentation.Controllers
             await s_manager.ProductServices.UpdateOneProductAsync(id, productDto,true);
             return NoContent();
         }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("bulk")]
+        public async Task<IActionResult> UpdateManyProducts([FromBody] IEnumerable<ProductDtoForUpdate> productDtos)
+        {
+            await s_manager.ProductServices.UpdateManyProductsAsync(productDtos, true);
+            return NoContent();
+        }
+
         // ID bilgisi verilen ürünü veritabanından siliyoruz.
         [Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]

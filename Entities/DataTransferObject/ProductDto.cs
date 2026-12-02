@@ -9,5 +9,7 @@ namespace Entities.DataTransferObject
         public required string Name { get; init; }
         public decimal Price { get; init; }
         public int StockQuantity { get; init; }
+        public int CategoryId { get; set; }
+        public string? ImageUrl { get; set; }
     }
 }

@@ -121,5 +121,19 @@ namespace Services
                 throw new ProductNotFoundException(id);
             return entity;
         }
+
+        public async Task UpdateManyProductsAsync(IEnumerable<ProductDtoForUpdate> productDtos, bool trackChanges)
+        {
+            foreach (var dto in productDtos)
+            {
+                var entity = await _manager.Product.GetOneProductByIdAsync(dto.Id, trackChanges);
+                if (entity is null)
+                    throw new Exception($"ID: {dto.Id} olan ürün bulunamadı.");
+
+                _mapper.Map(dto, entity);
+            }
+
+            await _manager.SaveAsync();
+        }
     }
 }
